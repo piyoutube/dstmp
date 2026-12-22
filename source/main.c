@@ -64,7 +64,7 @@ int main(void) {
         unsigned char *a = (unsigned char*)&ip;
         iprintf("Connected! My IP %d.%d.%d.%d\n", a[0], a[1], a[2], a[3]);
         fetch("example.com", "/");
-        iprintf("\nA: fetch again  START: exit\n");
+        iprintf("\nA: example.com  B: /dat page\nSTART: exit\n");
     }
     while (pmMainLoop()) {
         swiWaitForVBlank();
@@ -74,7 +74,7 @@ int main(void) {
         if (keys & KEY_A) {
             consoleClear();
             fetch("example.com", "/");
-            iprintf("\nA: fetch again  START: exit\n");
+            iprintf("\nA: example.com  B: /dat page\nSTART: exit\n");
         }
     }
     return 0;
