@@ -63,8 +63,8 @@ int main(void) {
         unsigned long ip = Wifi_GetIP();
         unsigned char *a = (unsigned char*)&ip;
         iprintf("Connected! My IP %d.%d.%d.%d\n", a[0], a[1], a[2], a[3]);
-        fetch("example.com", "/");
-        iprintf("\nA: example.com  B: /dat page\nSTART: exit\n");
+        fetch("api.ipify.org", "/");
+        iprintf("\nA: plain text  B: /dat page\nY: example.com  START: exit\n");
     }
     while (pmMainLoop()) {
         swiWaitForVBlank();
@@ -73,8 +73,13 @@ int main(void) {
         if (keys & KEY_START) break;
         if (keys & KEY_A) {
             consoleClear();
+            fetch("api.ipify.org", "/");
+            iprintf("\nA: plain text  B: /dat page\nY: example.com  START: exit\n");
+        }
+        if (keys & KEY_Y) {
+            consoleClear();
             fetch("example.com", "/");
-            iprintf("\nA: example.com  B: /dat page\nSTART: exit\n");
+            iprintf("\nA: plain text  B: /dat page\nY: example.com  START: exit\n");
         }
     }
     return 0;
